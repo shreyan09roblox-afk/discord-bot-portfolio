@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Shreyan Dev | Discord Bot Developer</title>
+  <meta name="description" content="Shreyan Dev — Discord bot developer since 2024. Creator of Discord automation and management systems for Expedition Svalbard.">
+  <meta name="theme-color" content="#0b0d17">
+
+  <!-- Discord link preview: deliberately does not use private screenshots -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shreyan Dev | Discord Bot Developer">
+  <meta property="og:description" content="Building Discord bots, automation and community management systems since 2024.">
+  <meta property="og:url" content="https://shreyan09roblox-afk.github.io/discord-bot-portfolio/">
+  <meta property="og:image" content="https://github.com/shreyan09roblox-afk.png">
+  <meta name="twitter:card" content="summary">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%235865f2'/%3E%3Ctext x='50' y='66' font-size='48' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3ESD%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0b0d17;
+      --surface: #121625;
+      --surface2: #191f32;
+      --text: #f5f6ff;
+      --muted: #a3abc1;
+      --accent: #5865f2;
+      --accent2: #7884ff;
+      --border: rgba(255,255,255,.09);
+      --radius: 18px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 105px;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(88,101,242,.13), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    body, button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    /* NAVIGATION */
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11,13,23,.92);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: -1px;
+      white-space: nowrap;
+    }
+
+    .logo span {
+      color: var(--accent2);
+    }
+
+    .nav-container {
+      position: relative;
+      min-width: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      white-space: nowrap;
+    }
+
+    .nav-links::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: .88rem;
+      font-weight: 600;
+      transition: .2s;
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+    .nav-hint {
+      display: none;
+      color: var(--muted);
+      font-size: .7rem;
+      text-align: right;
+      margin-top: 3px;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 570px;
+      display: flex;
+      align-items: center;
+      padding: 90px 0;
+    }
+
+    .hero-content {
+      max-width: 780px;
+    }
+
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(88,101,242,.13);
+      border: 1px solid rgba(88,101,242,.3);
+      color: #b9c0ff;
+      padding: 8px 14px;
+      border-radius: 50px;
+      font-size: .8rem;
+      font-weight: 700;
+      margin-bottom: 25px;
+    }
+
+    .availability::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: #43d99a;
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5.3rem);
+      line-height: 1.08;
+      letter-spacing: -3px;
+      font-weight: 900;
+      margin-bottom: 22px;
+    }
+
+    .gradient {
+      background: linear-gradient(90deg, #7884ff, #b1b7ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+      padding: 13px 21px;
+      border-radius: 10px;
+      font-size: .9rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #4752d9;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      border-color: var(--border);
+      background: var(--surface);
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* GENERAL SECTIONS */
+
+    section {
+      padding: 65px 0;
+      scroll-margin-top: 100px;
+    }
+
+    .section-heading {
+      margin-bottom: 30px;
+    }
+
+    .eyebrow {
+      color: var(--accent2);
+      text-transform: uppercase;
+      font-size: .75rem;
+      letter-spacing: 2px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      letter-spacing: -1.2px;
+      line-height: 1.2;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      max-width: 650px;
+      margin-top: 12px;
+    }
+
+    /* STATS */
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 22px;
+      border-radius: var(--radius);
+    }
+
+    .stat h3 {
+      font-size: 2rem;
+      color: var(--accent2);
+      letter-spacing: -1px;
+    }
+
+    .stat p {
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    /* ABOUT */
+
+    .about-card {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 30px;
+      align-items: center;
+      background: linear-gradient(135deg, #171d32, #111522);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+    }
+
+    .about-card p {
+      color: var(--muted);
+      margin-top: 13px;
+    }
+
+    .about-highlight {
+      padding: 24px;
+      background: rgba(88,101,242,.1);
+      border: 1px solid rgba(88,101,242,.2);
+      border-radius: 16px;
+    }
+
+    .about-highlight h3 {
+      margin-bottom: 9px;
+    }
+
+    .about-highlight p {
+      font-size: .9rem;
+      margin: 0;
+    }
+
+    /* SVALBARD */
+
+    .svalbard-card {
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+    }
+
+    .svalbard-content {
+      padding: 30px;
+    }
+
+    .svalbard-content p {
+      color: var(--muted);
+      margin: 14px 0 20px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 17px 0;
+    }
+
+    .tag {
+      padding: 6px 11px;
+      border-radius: 7px;
+      background: rgba(88,101,242,.13);
+      color: #b9c0ff;
+      font-size: .76rem;
+      font-weight: 700;
+    }
+
+    /* SCREENSHOTS AND PRIVACY MASKS */
+
+    .shot-frame {
+      position: relative;
+      overflow: hidden;
+      background: #171d32;
+      width: 100%;
+    }
+
+    .shot-frame img {
+      width: 100%;
+      height: 225px;
+      object-fit: contain;
+      background: #171d32;
+      cursor: zoom-in;
+    }
+
+    .svalbard-shot img {
+      height: 280px;
+    }
+
+    .redaction {
+      position: absolute;
+      z-index: 2;
+      background: rgba(7,10,25,.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 5px;
+      pointer-events: none;
+    }
+
+    .image-hint {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      z-index: 3;
+      padding: 6px 10px;
+      border-radius: 7px;
+      background: rgba(0,0,0,.75);
+      color: white;
+      font-size: .72rem;
+      pointer-events: none;
+    }
+
+    /* PROJECTS */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: .25s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(88,101,242,.6);
+    }
+
+    .project-info {
+      padding: 23px;
+    }
+
+    .project-info h3 {
+      font-size: 1.2rem;
+      margin-bottom: 9px;
+    }
+
+    .project-info p {
+      color: var(--muted);
+      font-size: .9rem;
+      margin-bottom: 13px;
+    }
+
+    .project-info .tag-list {
+      margin-bottom: 0;
+    }
+
+    .project-type {
+      color: var(--accent2);
+      font-size: .72rem;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 7px;
+    }
+
+    /* SKILLS */
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 13px;
+    }
+
+    .skill {
+      padding: 19px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-align: center;
+      font-size: .88rem;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .skill:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    /* CONTACT */
+
+    .contact-card {
+      text-align: center;
+      padding: 45px 25px;
+      background: linear-gradient(135deg, rgba(88,101,242,.2), rgba(18,22,37,.95));
+      border: 1px solid rgba(88,101,242,.3);
+      border-radius: 22px;
+    }
+
+    .contact-card h2 {
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      margin-bottom: 12px;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      max-width: 550px;
+      margin: 0 auto 23px;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .contact-item {
+      background: rgba(0,0,0,.2);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 10px;
+      color: #dfe2ff;
+      font-size: .88rem;
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: 0;
+      color: var(--accent2);
+      font-weight: 800;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 27px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    footer a {
+      color: var(--accent2);
+    }
+
+    /* LIGHTBOX */
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(0,0,0,.94);
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox-stage {
+      position: relative;
+      display: inline-block;
+      max-width: 95vw;
+      max-height: 85vh;
+    }
+
+    .lightbox-stage img {
+      display: block;
+      max-width: 95vw;
+      max-height: 85vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 12px;
+      right: 20px;
+      z-index: 1001;
+      background: transparent;
+      color: white;
+      border: none;
+      font-size: 2.5rem;
+      cursor: pointer;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 760px) {
+      .nav-inner {
+        min-height: auto;
+        padding: 13px 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 9px;
+      }
+
+      .nav-container {
+        width: 100%;
+      }
+
+      .nav-links {
+        width: 100%;
+        gap: 22px;
+        padding: 4px 28px 5px 0;
+      }
+
+      .nav-hint {
+        display: block;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 75px 0 55px;
+      }
+
+      .hero h1 {
+        letter-spacing: -2px;
+      }
+
+      section {
+        padding: 48px 0;
+      }
+
+      .about-card {
+        grid-template-columns: 1fr;
+        padding: 23px;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .svalbard-shot img {
+        height: 210px;
+      }
+
+      .shot-frame img {
+        height: 210px;
+      }
+
+      .svalbard-content {
+        padding: 23px;
+      }
+
+      .contact-card {
+        padding: 35px 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">Shreyan<span>.</span>Dev</a>
+
+      <div class="nav-container">
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#svalbard">Svalbard</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="nav-hint">Swipe to see all sections →</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+
+          <div class="availability">Discord Bot Developer · Since 2024</div>
+
+          <h1>
+            Building <span class="gradient">Powerful</span><br>
+            Discord Bots.
+          </h1>
+
+          <p>
+            I'm Shreyan, a Discord bot developer.
+            I build moderation systems, staff management tools,
+            Roblox integrations and automation for Discord communities.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary">Explore My Work ↗</a>
+            <a href="#contact" class="btn btn-secondary">Contact Me</a>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <h3>2024</h3>
+              <p>Started developing</p>
+            </div>
+            <div class="stat">
+              <h3>6</h3>
+              <p>Featured projects</p>
+            </div>
+            <div class="stat">
+              <h3>73</h3>
+              <p>Svalbard community members</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">A little about me</div>
+          <h2>More Than Just Writing Code.</h2>
+        </div>
+
+        <div class="about-card">
+          <div>
+            <h2>Hi, I'm Shreyan.</h2>
+
+            <p>
+              I've been developing Discord bots since 2024.
+              I enjoy building tools that make communities
+              easier to manage, organize and grow.
+            </p>
+
+            <p>
+              I also own and manage Expedition Svalbard,
+              a Roblox expedition community. I build and maintain
+              its Discord bot systems for community operations,
+              staff management, moderation, payouts and events.
+            </p>
+
+            <p>
+              I focus on practical features, reliable systems
+              and straightforward user experiences.
+            </p>
+          </div>
+
+          <div class="about-highlight">
+            <h3>What I build</h3>
+            <p>
+              Discord automation, moderation tools, staff systems,
+              Roblox integrations, community management,
+              slash commands and custom bot features.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SVALBARD -->
+    <section id="svalbard">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">My own community</div>
+          <h2>Expedition Svalbard</h2>
+          <p>
+            My Roblox expedition community and the home
+            of my largest Discord bot development projects.
+          </p>
+        </div>
+
+        <div class="svalbard-card">
+
+          <div class="shot-frame svalbard-shot zoomable-frame">
+            <img src="svalbard.jpg"
+                 alt="Expedition Svalbard bot screenshot"
+                 loading="lazy">
+
+            <!-- Privacy masks: also copied into the enlarged view -->
+            <span class="redaction" style="left:10%;top:2%;width:25%;height:3%;"></span>
+            <span class="redaction" style="left:15%;top:20%;width:34%;height:5%;"></span>
+            <span class="redaction" style="left:15%;top:25%;width:36%;height:4%;"></span>
+            <span class="redaction" style="left:10%;top:51%;width:25%;height:3%;"></span>
+            <span class="redaction" style="left:15%;top:68%;width:36%;height:5%;"></span>
+            <span class="redaction" style="left:15%;top:73%;width:36%;height:4%;"></span>
+
+            <span class="image-hint">Click to enlarge</span>
+          </div>
+
+          <div class="svalbard-content">
+            <h2>Founder & Bot Developer</h2>
+
+            <p>
+              I own and manage Expedition Svalbard,
+              a Roblox expedition community with 73 members.
+              I built and worked on its Discord bot ecosystem
+              to support community operations, staff management,
+              moderation, payouts, guides and events.
+            </p>
+
+            <p>
+              These projects belong to my own community,
+              not five separate client commissions.
+            </p>
+
+            <div class="tag-list">
+              <span class="tag">73 Members</span>
+              <span class="tag">Since 2024</span>
+              <span class="tag">Roblox Integration</span>
+              <span class="tag">Discord Automation</span>
+              <span class="tag">Community Management</span>
+            </div>
+
+            <a href="https://discord.gg/4CKBfNW5hw"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-primary">
+              Join Expedition Svalbard ↗
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">Selected work</div>
+          <h2>My Projects.</h2>
+          <p>
+            Six Discord bot projects from my development work.
+            Select a screenshot to enlarge it.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+
+          <!-- SEABORN MODERATION -->
+          <article class="project-card">
+            <div class="shot-frame zoomable-frame">
+              <img src="seaborn.jpg"
+                   alt="Seaborn Moderation bot screenshot"
+                   loading="lazy">
+
+              <span class="redaction" style="left:10%;top:1%;width:25%;height:3%;"></span>
+              <span class="redaction" style="left:10%;top:32%;width:25%;height:3%;"></span>
+              <span class="redaction" style="left:16%;top:48%;width:60%;height:4%;"></span>
+              <span class="redaction" style="left:16%;top:52%;width:65%;height:4%;"></span>
+              <span class="redaction" style="left:16%;top:82%;width:43%;height:4%;"></span>
+
+              <span class="image-hint">Click to enlarge</span>
+            </div>
+
+            <div class="project-info">
+              <div class="project-type">Moderation project</div>
+              <h3>Seaborn Moderation</h3>
+              <p>
+                I built moderation features for recording cases,
+                adding evidence and viewing moderation history.
+                The screenshots show evidence records and a case-history view.
+              </p>
+
+              <div class="tag-list">
+                <span class="tag">Moderation</span>
+                <span class="tag">Discord.js</span>
+                <span class="tag">Evidence Records</span>
+                <span class="tag">Case History</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- PAYOUT BOT -->
+          <article class="project-card">
+            <div class="shot-frame zoomable-frame">
+              <img src="payout.jpg"
+                   alt="Svalbard Payout Bot screenshot"
+                   loading="lazy">
+
+              <span class="redaction" style="left:17%;top:44%;width:35%;height:4%;"></span>
+              <span class="redaction" style="left:27%;top:91%;width:40%;height:4%;"></span>
+
+              <span class="image-hint">Click to enlarge</span>
+            </div>
+
+            <div class="project-info">
+              <div class="project-type">Expedition Svalbard</div>
+              <h3>Svalbard Payout Bot</h3>
+              <p>
+                I built a staff payout management system with
+                payout records, payment status tracking,
+                department-based payments and payment references.
+              </p>
+
+              <div class="tag-list">
+                <span class="tag">Discord.js</span>
+                <span class="tag">Slash Commands</span>
+                <span class="tag">Payout Management</span>
+                <span class="tag">Payment Records</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- SVALBARD BOT -->
+          <article class="project-card">
+            <div class="shot-frame zoomable-frame">
+              <img src="svalbard.jpg"
+                   alt="Svalbard Bot screenshot"
+                   loading="lazy">
+
+              <span class="redaction" style="left:10%;top:2%;width:25%;height:3%;"></span>
+              <span class="redaction" style="left:15%;top:20%;width:34%;height:5%;"></span>
+              <span class="redaction" style="left:15%;top:25%;width:36%;height:4%;"></span>
+              <span class="redaction" style="left:10%;top:51%;width:25%;height:3%;"></span>
+              <span class="redaction" style="left:15%;top:68%;width:36%;height:5%;"></span>
+              <span class="redaction" style="left:15%;top:73%;width:36%;height:4%;"></span>
+
+              <span class="image-hint">Click to enlarge</span>
+            </div>
+
+            <div class="project-info">
+              <div class="project-type">Expedition Svalbard</div>
+              <h3>Svalbard Bot</h3>
+              <p>
+                I built bot features for Expedition Svalbard's
+                community operations, including XP management
+                and member-related administration.
+              </p>
+
+              <div class="tag-list">
+                <span class="tag">Community Tools</span>
+                <span class="tag">Discord.js</span>
+                <span class="tag">XP Management</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- GUIDE -->
+          <article class="project-card">
+            <div class="shot-frame zoomable-frame">
+              <img src="guide.jpg"
+                   alt="Svalbard Guide screenshot"
+                   loading="lazy">
+
+              <span class="redaction" style="left:12%;top:1%;width:28%;height:3%;"></span>
+              <span class="redaction" style="left:17%;top:15%;width:36%;height:5%;"></span>
+              <span class="redaction" style="left:12%;top:38%;width:28%;height:3%;"></span>
+              <span class="redaction" style="left:15%;top:45%;width:75%;height:48%;"></span>
+
+              <span class="image-hint">Click to enlarge</span>
+            </div>
+
+            <div class="project-info">
+              <div class="project-type">Expedition Svalbard</div>
+              <h3>Svalbard Guide</h3>
+              <p>
+                I built guide management features for tracking
+                guide statistics and reporting quota progress.
+                The system helps organize guide activity
+                within the community.
+              </p>
+
+              <div class="tag-list">
+                <span class="tag">Guide System</span>
+                <span class="tag">Discord.js</span>
+                <span class="tag">Statistics</span>
+                <span class="tag">Quota Reports</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- CHRISTMAS MUSIC -->
+          <article class="project-card">
+            <div class="shot-frame zoomable-frame">
+              <img src="christmas-music.jpg"
+                   alt="Svalbard Christmas Music in a Discord voice channel"
+                   loading="lazy">
+
+              <span class="image-hint">Click to enlarge</span>
+            </div>
+
+            <div class="project-info">
+              <div class="project-type">Expedition Svalbard</div>
+              <h3>Svalbard Christmas Music</h3>
+              <p>
+                I built a Christmas-themed Discord music bot
+                project for seasonal community events and
+                music in voice channels.
+              </p>
+
+              <div class="tag-list">
+                <span class="tag">Music Bot</span>
+                <span class="tag">Voice Channels</span>
+                <span class="tag">Seasonal Events</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- AUTO RANKER -->
+          <article class="project-card">
+            <div class="shot-frame zoomable-frame">
+              <img src="auto-ranker.jpg"
+                   alt="Svalbard Auto Ranker screenshot"
+                   loading="lazy">
+
+              <span class="redaction" style="left:15%;top:10%;width:60%;height:5%;"></span>
+              <span class="redaction" style="left:15%;top:19%;width:65%;height:5%;"></span>
+              <span class="redaction" style="left:15%;top:30%;width:65%;height:5%;"></span>
+              <span class="redaction" style="left:15%;top:43%;width:65%;height:5%;"></span>
+              <span class="redaction" style="left:15%;top:55%;width:65%;height:5%;"></span>
+              <span class="redaction" style="left:15%;top:67%;width:65%;height:5%;"></span>
+
+              <span class="image-hint">Click to enlarge</span>
+            </div>
+
+            <div class="project-info">
+              <div class="project-type">Expedition Svalbard</div>
+              <h3>Svalbard Auto Ranker</h3>
+              <p>
+                I built Roblox group integration features
+                for automating member rank assignment
+                and recording group-related rank activity.
+              </p>
+
+              <div class="tag-list">
+                <span class="tag">Roblox API</span>
+                <span class="tag">Rank Management</span>
+                <span class="tag">Discord Integration</span>
+                <span class="tag">Automation</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">Technologies & tools</div>
+          <h2>My Development Skills.</h2>
+          <p>
+            Technologies and development areas used in my projects.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill">JavaScript</div>
+          <div class="skill">Node.js</div>
+          <div class="skill">Discord.js</div>
+          <div class="skill">Discord Slash Commands</div>
+          <div class="skill">REST APIs</div>
+          <div class="skill">Discord Webhooks</div>
+          <div class="skill">Roblox API Integration</div>
+          <div class="skill">Cloudflare Workers</div>
+          <div class="skill">Git & GitHub</div>
+          <div class="skill">Bot Automation</div>
+          <div class="skill">Discord Management</div>
+          <div class="skill">API Integrations</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+
+        <div class="contact-card">
+          <div class="eyebrow">Let's work together</div>
+
+          <h2>Have a Bot Idea?</h2>
+
+          <p>
+            Need a Discord bot, custom automation or community
+            management system? Get in touch and tell me about
+            your project.
+          </p>
+
+          <div class="contact-details">
+            <div class="contact-item">
+              Discord: <strong>shreyan09</strong>
+              <button class="copy-btn" id="copyDiscord">Copy</button>
+            </div>
+
+            <div class="contact-item">
+              User ID: <strong>1219199842429964288</strong>
+              <button class="copy-btn" id="copyId">Copy</button>
+            </div>
+          </div>
+
+          <div class="hero-buttons" style="justify-content:center">
+            <a href="https://discord.com/users/1219199842429964288"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-primary">
+              Discord Profile ↗
+            </a>
+
+            <a href="https://github.com/shreyan09roblox-afk"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-secondary">
+              GitHub Profile ↗
+            </a>
+
+            <a href="https://discord.gg/4CKBfNW5hw"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-secondary">
+              Join My Community ↗
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>
+        © <span id="year"></span> Shreyan Dev.
+        Built with dedication.
+      </p>
+
+      <p style="margin-top:7px">
+        <a href="https://github.com/shreyan09roblox-afk"
+           target="_blank" rel="noopener noreferrer">GitHub</a>
+        ·
+        <a href="https://discord.com/users/1219199842429964288"
+           target="_blank" rel="noopener noreferrer">Discord</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox"
+       role="dialog"
+       aria-modal="true"
+       aria-label="Expanded project screenshot">
+
+    <button class="lightbox-close"
+            id="closeLightbox"
+            aria-label="Close image">&times;</button>
+
+    <div class="lightbox-stage" id="lightboxStage">
+      <img src="" alt="Expanded project screenshot" id="lightboxImage">
+    </div>
+  </div>
+
+  <script>
+    // Footer year
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    // Copy buttons
+    async function copyText(text, button) {
+      const original = button.textContent;
+
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = "Copied!";
+      } catch (error) {
+        button.textContent = "Copy failed";
+      }
+
+      setTimeout(() => {
+        button.textContent = original;
+      }, 1800);
+    }
+
+    document.getElementById("copyDiscord")
+      .addEventListener("click", function () {
+        copyText("shreyan09", this);
+      });
+
+    document.getElementById("copyId")
+      .addEventListener("click", function () {
+        copyText("1219199842429964288", this);
+      });
+
+    // Screenshot lightbox.
+    // Privacy masks are copied into the enlarged image too.
+    const lightbox = document.getElementById("lightbox");
+    const lightboxStage = document.getElementById("lightboxStage");
+    const lightboxImage = document.getElementById("lightboxImage");
+    const closeLightbox = document.getElementById("closeLightbox");
+
+    document.querySelectorAll(".zoomable-frame").forEach(frame => {
+      frame.addEventListener("click", () => {
+        const originalImage = frame.querySelector("img");
+
+        lightboxImage.src = originalImage.src;
+        lightboxImage.alt = originalImage.alt;
+
+        // Remove masks from any previously opened screenshot.
+        lightboxStage.querySelectorAll(".redaction").forEach(mask => {
+          mask.remove();
+        });
+
+        // Copy the masks from the selected screenshot.
+        frame.querySelectorAll(".redaction").forEach(mask => {
+          lightboxStage.appendChild(mask.cloneNode(true));
+        });
+
+        lightbox.classList.add("active");
+        document.body.style.overflow = "hidden";
+        closeLightbox.focus();
+      });
+    });
+
+    function closeImage() {
+      lightbox.classList.remove("active");
+      lightboxImage.src = "";
+
+      lightboxStage.querySelectorAll(".redaction").forEach(mask => {
+        mask.remove();
+      });
+
+      document.body.style.overflow = "";
+    }
+
+    closeLightbox.addEventListener("click", closeImage);
+
+    lightbox.addEventListener("click", event => {
+      if (event.target === lightbox) {
+        closeImage();
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" &&
+          lightbox.classList.contains("active")) {
+        closeImage();
+      }
+    });
+  </script>
+
+</body>
+          </html>
